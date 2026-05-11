@@ -1,16 +1,68 @@
-# country_city_picker
 
-Country City Picker
+# 🌍 Country City Picker App
 
-## Getting Started
+## 📌 পরিচিতি
+এই প্রজেক্টটি একটি Flutter based Country & City Picker অ্যাপ, যেখানে ব্যবহারকারী সহজেই দেশ নির্বাচন করার পর সেই দেশের শহরগুলো দেখতে পারে।
 
-This project is a starting point for a Flutter application.
+API হিসেবে ব্যবহার করা হয়েছে:
+🌐 https://countriesnow.space/
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🚀 Features
+✨ দেশ নির্বাচন করার সুবিধা  
+✨ নির্বাচিত দেশের শহর লিস্ট লোড  
+✨ সার্চ অপশন (Dropdown Search)  
+✨ Flutter এ সুন্দর UI  
+✨ REST API integration  
+✨ Fast & lightweight
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## 🧩 ব্যবহৃত API
+আমরা নিচের API ব্যবহার করেছি:
+
+- Countries List
+- Cities by Country
+
+🔗 API Source: https://countriesnow.space/
+
+---
+
+## 📱 App Flow
+1. প্রথমে দেশ লোড হয় API থেকে
+2. ইউজার দেশ সিলেক্ট করে
+3. সেই দেশের শহরগুলো লোড হয়
+4. UI তে dropdown এ দেখানো হয়
+
+---
+
+## 🛠️ Tech Stack
+- Flutter 💙
+- Dart
+- HTTP package
+- Dropdown Search package
+
+---
+
+## 📂 Installation
+```bash
+git clone https://github.com/prothesbarai/country_city_picker
+cd country_city_picker
+flutter pub get
+flutter run
+```
+
+---
+
+## ⚠️ Note (গুরুত্বপূর্ণ)
+- ইন্টারনেট কানেকশন অবশ্যই লাগবে
+- API যদি down থাকে তাহলে ডাটা লোড হবে না
+- প্রথম লোডে কিছুটা সময় লাগতে পারে
+
+---
+
+## 👨‍💻 Developer
+Made with ❤️ by Prothes Barai
+
+GitHub: https://github.com/prothesbarai
