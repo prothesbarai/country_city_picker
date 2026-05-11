@@ -50,18 +50,21 @@ Widget aspDropdown<T>({required List<T> items, required T? selectedItem, require
         onSelected: onChanged,
       ),
       /// <<< ================= DROPDOWN =======================================
-      const SizedBox(height: 5),
+
       /// >>>> ================= HELPER TEXT ===================================
-      Padding(
-        padding: const EdgeInsets.only(left: 12.0),
-        child: Row(
-          children: [
-            helperIcon,
-            const SizedBox(width: 5),
-            Text(helperText, style: const TextStyle(color: Colors.grey),),
-          ],
+      if (!showErrorBorder && selectedItem != null)...[
+        const SizedBox(height: 5),
+        Padding(
+          padding: const EdgeInsets.only(left: 12.0),
+          child: Row(
+            children: [
+              helperIcon,
+              const SizedBox(width: 5),
+              Text(helperText, style: const TextStyle(color: Colors.grey),),
+            ],
+          ),
         ),
-      ),
+      ],
       /// <<<< ================= HELPER TEXT ===================================
     ],
   );
