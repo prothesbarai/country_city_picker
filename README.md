@@ -55,6 +55,14 @@ flutter run
 
 ---
 
+## 📸 Screenshots
+
+<p align="center">
+  <img src="assets/img.png" width="250"/>
+</p>
+
+---
+
 ## ⚠️ Note (গুরুত্বপূর্ণ)
 - ইন্টারনেট কানেকশন অবশ্যই লাগবে
 - API যদি down থাকে তাহলে ডাটা লোড হবে না
