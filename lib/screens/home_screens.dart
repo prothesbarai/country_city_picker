@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'package:country_city_picker/config/route_config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-
+import '../model/country_model.dart';
 import '../utils/app_colors.dart';
-import '../widgets/asp_dropdown.dart';
+import '../widgets/asp_drop_down_for_model_with_leading_flag.dart';
 
 class CountryCityPage extends StatefulWidget {
   const CountryCityPage({super.key});
@@ -14,13 +14,25 @@ class CountryCityPage extends StatefulWidget {
 }
 
 class _CountryCityPageState extends State<CountryCityPage> {
-  List<String> countries = [];
+
+  // >>> When Without Model ====================================================
+  /*List<String> countries = [];
   List<String> cities = [];
   Map<String, List<String>> countryCityMap = {};
   String? selectedCountry;
-  String? selectedCity;
-  bool isLoading = true;
+  String? selectedCity;*/
+  // <<< When Without Model ====================================================
 
+
+  /// >>> When Use Model Then We Initialized Its ===============================
+  List<CountryModel> countries = [];
+  List<String> cities = [];
+  CountryModel? selectedCountry;
+  String? selectedCity;
+  /// <<< When Use Model Then We Initialized Its ===============================
+
+
+  bool isLoading = true;
   bool isShowUI = false;
 
 
@@ -48,13 +60,24 @@ class _CountryCityPageState extends State<CountryCityPage> {
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         final List countryData = data['data'];
-        for (var item in countryData) {
+
+        // >>> When Without Model ==============================================
+        /*for (var item in countryData) {
           final countryName = item['country'].toString();
           final List cityList = item['cities'];
           countryCityMap[countryName] = cityList.map<String>((e) => e.toString()).toList();
         }
         countries = countryCityMap.keys.toList();
-        countries.sort();
+        countries.sort();*/
+        // <<< When Without Model ==============================================
+
+
+        /// >>> When Use Model Then We Initialized Its =========================
+        countries = countryData.map((e) => CountryModel.fromJson(e)).toList();
+        countries.sort((a, b) => a.country.compareTo(b.country));
+        /// <<< When Use Model Then We Initialized Its =========================
+
+
         if(!mounted) return;
         setState(() {});
       }
@@ -67,14 +90,16 @@ class _CountryCityPageState extends State<CountryCityPage> {
   /// <<< Fetch Countries & Cities =============================================
 
 
-  /// >>> Load Cities ==========================================================
-  void loadCities(String country) {
+
+
+  // >>> When Without Model Load Cities ========================================
+  /*void loadCities(String country) {
     cities = countryCityMap[country] ?? [];
     cities.sort();
     selectedCity = null;
     setState(() {});
-  }
-  /// <<< Load Cities ==========================================================
+  }*/
+  // <<< When Without Model Load Cities ========================================
 
 
 
@@ -91,9 +116,8 @@ class _CountryCityPageState extends State<CountryCityPage> {
             child: Column(
               children: [
             
-            
                 // >>>> Country Dropdown =======================================
-                aspDropdown<String>(
+                aspDropdownForModelWithLeadingFlag<CountryModel>( // >>> When Model Then <ModelName> OtherWise <String>
                   items: countries,
                   selectedItem: selectedCountry,
                   hintText: countryHelperText,
@@ -109,11 +133,14 @@ class _CountryCityPageState extends State<CountryCityPage> {
                     if (value != null) {
                       setState(() {
                         selectedCountry = value;
+                        // >>> When We Use Model Add This Line
+                        selectedCity = null;
+                        cities = value.cities;
+                        // <<< When We Use Model Add This Line
                         countryHelperText = "Valid Country";
                         countryHelperIcon = const Icon(Icons.verified, color: Colors.green, size: 15);
                         dropDownBorderColor = false;
                       });
-                      loadCities(value);
                     }
                   },
                 ),
@@ -123,7 +150,7 @@ class _CountryCityPageState extends State<CountryCityPage> {
             
                 // >>>> City Dropdown ==========================================
                 if (selectedCountry != null)...[
-                  aspDropdown<String>(
+                  aspDropdownForModelWithLeadingFlag<String>(
                     items: cities,
                     selectedItem: selectedCity,
                     hintText: cityHelperText,
@@ -175,7 +202,7 @@ class _CountryCityPageState extends State<CountryCityPage> {
             
             
                           // >>> Selected Country ==============================
-                          Text("Country: ${selectedCountry ?? 'Not selected'}", style: const TextStyle(fontSize: 16),),
+                          Text("Country: ${selectedCountry?.country}", style: const TextStyle(fontSize: 16),),
                           const SizedBox(height: 5),
                           // <<< Selected Country ==============================
             

@@ -1,7 +1,10 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
+import '../model/country_model.dart';
 
-Widget aspDropdown<T>({required List<T> items, required T? selectedItem, required String hintText, required String searchHintText, required String emptyText, required Icon prefixIcon, required String helperText, required Icon helperIcon, required bool showErrorBorder, required bool isRequired, required String errorText,required Function(T?) onChanged,}) {
+Widget aspDropdownForModelWithLeadingFlag<T>({required List<T> items, required T? selectedItem, required String hintText, required String searchHintText, required String emptyText, required Icon prefixIcon, required String helperText, required Icon helperIcon, required bool showErrorBorder, required bool isRequired, required String errorText,required Function(T?) onChanged,}) {
+  String getFlag(String code) => "https://flagcdn.com/w40/${code.toLowerCase()}.png";
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -10,9 +13,65 @@ Widget aspDropdown<T>({required List<T> items, required T? selectedItem, require
       DropdownSearch<T>(
         items: (filter, infiniteScrollProps) async => items,
         selectedItem: selectedItem,
+        compareFn: (item1, item2) {
+          if (item1 == null || item2 == null) return false;
+          // >>>> If Model
+          if (item1 is CountryModel && item2 is CountryModel) {
+            return item1.country == item2.country;
+          }
+          // >>> If String
+          return item1 == item2;
+        },
+
+        itemAsString: (item) {
+          if (item is CountryModel) {return item.country;}
+          return item.toString();
+        },
+
+        // >>>> When Select And Show Box For Flag ==============================
+        dropdownBuilder: (context, selectedItem) {
+          if (selectedItem == null) {return Text("");}
+          if (selectedItem is CountryModel) {
+            return Row(
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                ClipRRect(borderRadius: BorderRadius.circular(4), child: CachedNetworkImage(imageUrl: getFlag(selectedItem.iso2), width: 22, height: 16, fit: BoxFit.cover,),),
+                const SizedBox(width: 8),
+                Expanded(child: Text(selectedItem.country, overflow: TextOverflow.ellipsis,),),
+              ],
+            );
+          }
+          return Text(selectedItem.toString());
+        },
+        // <<<< When Select And Show Box For Flag ==============================
+
+
         autoValidateMode: AutovalidateMode.onUserInteraction,
         popupProps: PopupProps.menu(
           showSearchBox: true,
+          // >>> For Flag Set Every Items Pre Positions ========================
+          itemBuilder: (context, item, isDisabled, isSelected) {
+            if (item is CountryModel) {
+              return ListTile(
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: CachedNetworkImage(
+                    imageUrl: getFlag(item.iso2),
+                    width: 30,
+                    height: 20,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                title: Text(item.country),
+              );
+            }
+            return ListTile(
+              leading: const Icon(Icons.location_city),
+              title: Text(item.toString()),
+            );
+          },
+          // <<< For Flag Set Every Items Pre Positions ========================
+
           searchFieldProps: TextFieldProps(
             decoration: InputDecoration(
               hintText: searchHintText,
@@ -25,7 +84,6 @@ Widget aspDropdown<T>({required List<T> items, required T? selectedItem, require
               prefixIcon: const Icon(Icons.search),
             ),
           ),
-
           emptyBuilder: (context, searchEntry) {
             return Center(child: Padding(padding: const EdgeInsets.all(20), child: Text(emptyText),),);
           },

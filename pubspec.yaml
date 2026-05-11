@@ -36,6 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   dropdown_search: ^7.0.0
   http: ^1.6.0
+  cached_network_image: ^3.3.0
   flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
