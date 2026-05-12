@@ -141,6 +141,7 @@ class _CountryCityPageState extends State<CountryCityPage> {
                         countryHelperIcon = const Icon(Icons.verified, color: Colors.green, size: 15);
                         dropDownBorderColor = false;
                       });
+                      /*loadCities(value);*/ // >>> When We Use <String>
                     }
                   },
                 ),
