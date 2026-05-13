@@ -5,7 +5,7 @@
 এই প্রজেক্টটি একটি Flutter based Country & City Picker অ্যাপ, যেখানে ব্যবহারকারী সহজেই দেশ নির্বাচন করার পর সেই দেশের শহরগুলো দেখতে পারে।
 
 API হিসেবে ব্যবহার করা হয়েছে:
-🌐 https://countriesnow.space/
+🌐 https://countriesnow.space/ 
 
 ---
 
